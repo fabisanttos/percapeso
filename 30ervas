@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chá 30 Ervas Premium | Canto da Sereia</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --verde-oliva: #6B7D5C;
+            --verde-profundo: #2F3E2C;
+            --bege-claro: #F5F1E8;
+            --dourado: #C6A86B;
+            --branco: #FFFFFF;
+            --texto: #4A4A4A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bege-claro);
+            color: var(--texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--verde-profundo);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- NAVEGAÇÃO --- */
+        nav {
+            background: rgba(245, 241, 232, 0.95);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--verde-profundo);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--verde-profundo);
+            margin-left: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--dourado);
+        }
+
+        /* --- BOTÃO --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--verde-oliva);
+            color: white;
+            padding: 18px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(107, 125, 92, 0.3);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--verde-profundo);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(47, 62, 44, 0.4);
+        }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(245, 241, 232, 0.6), rgba(245, 241, 232, 0.2)), 
+                        url('https://images.unsplash.com/photo-1544787210-2213d2429f77?q=80&w=2072&auto=format&fit=crop') no-repeat center center/cover;
+            padding-top: 80px;
+        }
+
+        .hero h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+
+        /* --- BENEFÍCIOS --- */
+        .beneficios-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+        }
+        .beneficios-img { flex: 1; min-width: 300px; border-radius: 20px; box-shadow: 20px 20px 0 var(--verde-oliva); }
+        .beneficios-img img { width: 100%; border-radius: 20px; display: block; }
+        .beneficios-text { flex: 1; min-width: 300px; }
+        .beneficios-list { list-style: none; margin: 20px 0; }
+        .beneficios-list li { margin-bottom: 15px; padding-left: 30px; position: relative; }
+        .beneficios-list li::before { content: '✓'; position: absolute; left: 0; color: var(--dourado); font-weight: bold; }
+
+        /* --- ERVAS --- */
+        .ervas-bg { background: var(--verde-profundo); color: var(--bege-claro); text-align: center; }
+        .ervas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 30px; }
+        .erva-item { background: rgba(255,255,255,0.05); padding: 10px; border-radius: 5px; font-size: 0.85rem; border: 1px solid rgba(198,168,107,0.2); }
+
+        /* --- PREÇO --- */
+        .preco-card {
+            background: var(--branco);
+            padding: 60px 20px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .valor { font-size: 4rem; font-family: 'Playfair Display', serif; color: var(--verde-profundo); margin: 20px 0; }
+        .valor span { font-size: 1.5rem; vertical-align: middle; }
+
+        /* --- INSTAGRAM FEED SECTION --- */
+        .insta-section { text-align: center; background: var(--branco); }
+        .insta-handle { color: var(--dourado); text-decoration: none; font-size: 1.2rem; font-weight: bold; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--verde-profundo); color: rgba(255,255,255,0.7); padding: 60px 0; text-align: center; font-size: 0.9rem; }
+        .footer-links a { color: white; margin: 0 10px; text-decoration: none; }
+        .legal { font-size: 0.75rem; margin-top: 30px; opacity: 0.5; padding: 0 20px; }
+
+        /* BOTÃO INSTAGRAM FLUTUANTE */
+        .float-insta {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #E1306C;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 999;
+            transition: 0.3s;
+        }
+        .float-insta:hover { transform: scale(1.1); }
+
+        /* ANIMAÇÕES */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGAÇÃO -->
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">CANTO DA SEREIA</a>
+            <div class="nav-links">
+                <a href="#sobre">O Ritual</a>
+                <a href="#beneficios">Benefícios</a>
+                <a href="https://www.espacocantodasereia.com.br" target="_blank">Loja Online</a>
+                <a href="https://www.instagram.com/cantodasereiaprodutosmisticos" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="container">
+            <div style="max-width: 650px;">
+                <p style="text-transform: uppercase; letter-spacing: 3px; font-weight: bold; color: var(--verde-oliva); margin-bottom: 10px;">Ritual de Autocuidado</p>
+                <h1>Leveza começa no que você consome.</h1>
+                <p style="font-size: 1.2rem; margin-bottom: 30px;">Desperte sua natureza com o blend <strong>Chá 30 Ervas Premium</strong>. Equilíbrio, digestão e a sensação de um corpo renovado todos os dias.</p>
+                <a href="https://www.espacocantodasereia.com.br" class="btn" target="_blank">Quero meu Chá 30 Ervas</a>
+                <p style="margin-top: 15px; font-size: 0.9rem; font-style: italic; opacity: 0.8;">"Seu corpo responde ao que você repete todos os dias."</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- SOBRE / PROBLEMA -->
+    <section id="sobre" class="container reveal" style="text-align: center;">
+        <h2 style="margin-bottom: 20px;">O equilíbrio que você merece.</h2>
+        <p style="max-width: 800px; margin: 0 auto;">Sentir-se pesada, inchada ou sem energia não deve ser parte da sua rotina. Nosso blend místico foi criado para mulheres que buscam no poder das ervas um aliado para a leveza real.</p>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section id="beneficios" class="container reveal">
+        <div class="beneficios-grid">
+            <div class="beneficios-img">
+                <img src="https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?q=80&w=1887&auto=format&fit=crop" alt="Chá Canto da Sereia">
+            </div>
+            <div class="beneficios-text">
+                <h2>Por que escolher o Premium?</h2>
+                <ul class="beneficios-list">
+                    <li><strong>Redução de Inchaço:</strong> Ação diurética natural.</li>
+                    <li><strong>Digestão Leve:</strong> Auxilia no processamento dos alimentos.</li>
+                    <li><strong>Ritual Diário:</strong> 120g que rendem até 30 dias de cuidado.</li>
+                    <li><strong>100% Natural:</strong> Sem conservantes ou aditivos químicos.</li>
+                    <li><strong>Guia Bônus:</strong> Receba o Guia 21 Dias de Leveza com sua compra.</li>
+                </ul>
+                <a href="https://www.espacocantodasereia.com.br" target="_blank" style="color: var(--verde-oliva); font-weight: bold; text-decoration: none;">Ver detalhes na loja →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LISTA DE ERVAS -->
+    <section class="ervas-bg">
+        <div class="container reveal">
+            <h2 style="color: white;">A Alquimia das 30 Ervas</h2>
+            <p>Uma seleção botânica completa para o seu bem-estar</p>
+            <div class="ervas-grid">
+                <div class="erva-item">Hibisco</div><div class="erva-item">Chá Verde</div><div class="erva-item">Erva Cidreira</div>
+                <div class="erva-item">Carqueja</div><div class="erva-item">Sene</div><div class="erva-item">Centelha Asiática</div>
+                <div class="erva-item">Graviola</div><div class="erva-item">Sete Sangrias</div><div class="erva-item">Fucus</div>
+                <div class="erva-item">Douradinha</div><div class="erva-item">Salsaparrilha</div><div class="erva-item">Espinheira Santa</div>
+                <div class="erva-item">Jurubeba</div><div class="erva-item">Pau Ferro</div><div class="erva-item">Quina Quina</div>
+                <div class="erva-item">Catuaba</div><div class="erva-item">Cana do Brejo</div><div class="erva-item">Congonha de Bugre</div>
+                <div class="erva-item">Cavalhinha</div><div class="erva-item">Abacateiro</div><div class="erva-item">Quebra Pedra</div>
+                <div class="erva-item">Maracujá</div><div class="erva-item">Melissa</div><div class="erva-item">Dente de Leão</div>
+                <div class="erva-item">Funcho</div><div class="erva-item">Boldo do Chile</div><div class="erva-item">Angélica</div>
+                <div class="erva-item">Chapéu de Couro</div><div class="erva-item">Camomila</div><div class="erva-item">Anis Estrelado</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREÇO -->
+    <section id="comprar" class="container reveal">
+        <div class="preco-card">
+            <h3>Oferta Especial de Lançamento</h3>
+            <div class="valor"><span>R$</span> 37,00</div>
+            <p style="margin-bottom: 30px;">Garanta seu Chá 30 Ervas (120g) + Guia Digital Grátis.</p>
+            <a href="https://www.espacocantodasereia.com.br" target="_blank" class="btn">Comprar no Site Oficial</a>
+            <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.6;"><i class="fas fa-lock"></i> Compra segura no Espaço Canto da Sereia</p>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="insta-section reveal">
+        <div class="container">
+            <i class="fab fa-instagram fa-3x" style="color: #E1306C; margin-bottom: 20px;"></i>
+            <h2>Acompanhe nosso universo místico</h2>
+            <p>Dicas de rituais, banhos e bem-estar em nosso perfil.</p>
+            <br>
+            <a href="https://www.instagram.com/cantodasereiaprodutosmisticos" target="_blank" class="insta-handle">@cantodasereiaprodutosmisticos</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <h3 style="color: white; margin-bottom: 20px;">CANTO DA SEREIA</h3>
+            <div class="footer-links">
+                <a href="https://www.espacocantodasereia.com.br">Loja Virtual</a> | 
+                <a href="https://www.instagram.com/cantodasereiaprodutosmisticos">Instagram</a>
+            </div>
+            <p style="margin-top: 20px;">contato@espacocantodasereia.com.br</p>
+            
+            <div class="legal">
+                AVISO: Este produto é um suplemento alimentar natural e não substitui diagnósticos ou tratamentos médicos. Os resultados variam de acordo com o metabolismo individual. Consulte seu médico se estiver grávida ou amamentando.
+                <br><br>
+                &copy; 2023 Canto da Sereia Produtos Místicos.
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÃO INSTAGRAM FLUTUANTE -->
+    <a href="https://www.instagram.com/cantodasereiaprodutosmisticos" class="float-insta" target="_blank">
+        <i class="fab fa-instagram"></i>
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Função para revelar elementos ao scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // Executar uma vez no carregamento
+        reveal();
+    </script>
+
+</body>
+</html>
